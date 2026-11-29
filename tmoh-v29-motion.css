@@ -1,0 +1,66 @@
+/* Tmoh V29 — Motion & 3D. Scoped to the signed-in platform only. */
+#app { --tm29-glow: rgba(35,218,232,.26); }
+#app .v28-panelicon, #app .v27-icon, #app .v27-track-icon {
+  box-shadow: inset 0 1px 1px #ffffff65, inset 0 -3px 5px #07152b20, 0 5px 9px #05142d36;
+}
+#app .v28-panelicon svg, #app .v27-icon svg, #app .v27-track-icon svg,
+#app .v27-subject span svg, #app .v28-brand-icon, #app .v28-navicon {
+  transform-origin: center; filter: drop-shadow(0 2px 2px #071c3640);
+  transition: transform 220ms cubic-bezier(.2,.75,.3,1), filter 220ms ease;
+}
+#app .tm29-card {
+  --tm29-x:0deg; --tm29-y:0deg; --tm29-lift:0px; --tm29-sheen-x:50%; --tm29-sheen-y:50%;
+  transition: transform 220ms cubic-bezier(.2,.75,.3,1), filter 220ms ease;
+  transform-origin: center; 
+}
+#app .tm29-card.tm29-tilting {
+  transform: perspective(950px) translateY(var(--tm29-lift)) rotateX(var(--tm29-x)) rotateY(var(--tm29-y)) !important;
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 10px 12px rgba(2,13,32,.34));
+}
+#app .tm29-card.tm29-tilting .v28-panelicon svg,
+#app .tm29-card.tm29-tilting .v27-icon svg,
+#app .tm29-card.tm29-tilting .v27-track-icon svg,
+#app .tm29-card.tm29-tilting .v27-subject span svg { scale:1.08; }
+#app .v27-panel.tm29-tilting, #app .v27-track.tm29-tilting,
+#app .tgp-game.tm29-tilting, #app .tm-study-subject.tm29-tilting {
+  outline: 1px solid #4cdceab0; outline-offset: -1px;
+}
+/* Subtle motion on artwork, paused outside the viewport and when the tab is hidden. */
+@keyframes tm29-float { 0%,100% {translate:0 0; rotate:0deg} 50% {translate:0 -4px; rotate:-3deg} }
+@keyframes tm29-art { 0%,100% {scale:1.025; translate:0 0} 50% {scale:1.055; translate:0 -3px} }
+@keyframes tm29-enter { from {opacity:.45;translate:0 8px} to {opacity:1;translate:0 0} }
+@keyframes tm29-ring { 0%,100% {box-shadow:0 0 0 0 #27dce51a} 50% {box-shadow:0 0 0 4px #27dce515} }
+#app .tm29-visible .v28-panelicon svg, #app .tm29-visible .v27-icon svg,
+#app .tm29-visible .v27-track-icon svg, #app .tm29-visible .v27-subject span svg,
+#app .v28-brand-icon.tm29-visible, #app .tm-study-icon.tm29-visible {
+  animation: tm29-float 4.8s ease-in-out infinite; animation-delay:var(--tm29-delay,0s);
+}
+#app .v27-hero-art.tm29-visible, #app .v27-book-art.tm29-visible {
+  animation:tm29-art 7s ease-in-out infinite; animation-delay:var(--tm29-delay,0s);
+  transform-origin:center;
+}
+#app .v28-lesson-head.tm29-visible:before, #app .v27-bacc-heading.tm29-visible:before,
+#app .v27-motivate.tm29-visible:before {animation:tm29-art 8s ease-in-out infinite;transform-origin:left center;}
+#app #content.tm29-enter {animation:tm29-enter .34s ease-out both;}
+#app #nav button.active .v28-navicon {filter:drop-shadow(0 0 5px #60f1ff9c);}
+#app #nav button.active {animation:tm29-ring 4s ease-in-out infinite;}
+#app .primary, #app .v27-cta, #app .v27-subject, #app .v27-tool, #app .tgp-cta,
+#app #nav button {transition:transform 180ms ease, filter 180ms ease, background-color 180ms ease;}
+#app .primary:active, #app .v27-cta:active, #app .v27-subject:active,
+#app .v27-tool:active, #app .tgp-cta:active, #app #nav button:active {scale:.97;}
+@media (hover:hover) and (pointer:fine) {
+  #app #nav button:hover .v28-navicon {transform:translateY(-2px) rotate(-9deg) scale(1.16);filter:drop-shadow(0 0 5px #46dbeb9c);}
+  #app .primary:hover, #app .v27-cta:hover, #app .tgp-cta:hover {transform:translateY(-2px);filter:brightness(1.08) drop-shadow(0 4px 7px #08c3d342);}
+  #app .v27-subject:hover span svg, #app .v27-tool:hover .v27-icon svg {transform:rotate(-8deg) scale(1.12);}
+  #app .tm29-card.tm29-tilting .v27-hero-art {transform:translateX(-3px) scale(1.02);transition:transform 250ms ease;}
+}
+#app.tm29-paused *, #app.tm29-paused *:before {animation-play-state:paused !important;}
+@media (prefers-reduced-motion:reduce) {
+  #app .tm29-card, #app .tm29-card.tm29-tilting, #app .tm29-enter,
+  #app .tm29-visible, #app .tm29-visible:before, #app .tm29-visible svg,
+  #app .tm29-visible .v28-panelicon svg, #app .tm29-visible .v27-icon svg,
+  #app .tm29-visible .v27-track-icon svg, #app .tm29-visible .v27-subject span svg,
+  #app #nav button.active {animation:none !important;transition:none !important;transform:none !important;translate:none !important;rotate:none !important;scale:none !important;}
+  #app .primary:hover,#app .v27-cta:hover,#app .tgp-cta:hover,#app #nav button:hover .v28-navicon,#app .v27-tool:hover .v27-icon svg,#app .v27-subject:hover span svg {transform:none !important;}
+}

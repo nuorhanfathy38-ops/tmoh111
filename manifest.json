@@ -1,0 +1,82 @@
+{
+  "name": "طموح | Tmoh",
+  "short_name": "طموح",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07162b",
+  "theme_color": "#07162b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Tmoh — تعلم ومذاكرة وتحديات ومكافآت، مع واجهة متعددة اللغات",
+  "id": "./index.html",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "مخطط المذاكرة",
+      "short_name": "المخطط",
+      "description": "افتح مهام المذاكرة",
+      "url": "./index.html#/planner",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "عداد المذاكرة",
+      "short_name": "العداد",
+      "description": "ابدأ جلسة مذاكرة",
+      "url": "./index.html#/focus",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "المساعد الدراسي",
+      "short_name": "المساعد",
+      "description": "افتح المساعد الذكي",
+      "url": "./index.html#/assistant",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
