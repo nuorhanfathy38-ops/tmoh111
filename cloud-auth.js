@@ -97,3 +97,14 @@ function renderAuth(root){const enabled=!!configured;root.innerHTML=`<div class=
 window.addEventListener("online",()=>{if(dirty)flush()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&dirty)flush()});
 window.TMOH_CLOUD={client:null,status,localKey,renderAuth,restore,signup,login,reset,logout,doSave,flush,getClient,get user(){return user;}};
 })();
+
+/* Show the account screen first for new visitors, and restore an existing sign-in on reload. */
+window.addEventListener("load",function(){
+ try{
+  var c=window.TMOH_CLOUD;
+  if(!c||!c.status().configured)return;
+  var appHidden=document.getElementById("app").classList.contains("hide");
+  if(appHidden&&typeof welcome==="function")welcome("cloud");
+  Promise.resolve(c.restore()).catch(function(){});
+ }catch(e){}
+});
