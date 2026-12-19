@@ -1,7 +1,8 @@
-/* طموح: أدخل بيانات Supabase العامة فقط بعد إنشاء المشروع وتطبيق ملف SQL.
- * ممنوع وضع service_role أو أي مفتاح سري هنا.
- */
 window.TMOH_CLOUD_CONFIG = Object.freeze({
-  url: "",
-  publishableKey: ""
+  apiKey: "AIzaSyAyJRE8PCVYZTCOubtoHBXVrSyo4F-juus",
+  authDomain: "tmoh-22190.firebaseapp.com",
+  projectId: "tmoh-22190",
+  storageBucket: "tmoh-22190.firebasestorage.app",
+  messagingSenderId: "266791107437",
+  appId: "1:266791107437:web:8ba14abaa6ad6377c8b864"
 });
